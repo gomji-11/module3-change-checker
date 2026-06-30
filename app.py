@@ -18,9 +18,9 @@ RESET_VERSION = st.session_state["reset_version"]
 
 st.markdown("""
 <style>
-.block-container {padding-top: 1.3rem; padding-bottom: 2rem;}
-.main-title {font-size: 2.2rem; font-weight: 850; color: #111827; margin-bottom: .1rem;}
-.sub-title {color: #6b7280; font-size: .98rem; margin-bottom: 1.2rem;}
+.block-container {padding-top: 3.2rem; padding-bottom: 2rem;}
+.main-title {font-size: 1.85rem; font-weight: 850; color: #111827; margin-bottom: .35rem; line-height: 1.45; padding-top: .35rem; overflow: visible;}
+.sub-title {color: #6b7280; font-size: .98rem; margin-bottom: 1.3rem; line-height: 1.55;}
 .card {background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:1rem 1.15rem;box-shadow:0 1px 2px rgba(16,24,40,.05);margin-bottom:.85rem;}
 .card-blue {background:linear-gradient(135deg,#eff6ff 0%,#fff 82%);border:1px solid #bfdbfe;}
 .card-green {background:linear-gradient(135deg,#ecfdf5 0%,#fff 82%);border:1px solid #a7f3d0;}
@@ -39,6 +39,156 @@ st.markdown("""
 .small-muted {color:#6b7280;font-size:.88rem;}
 .result-title {font-size:1.2rem;font-weight:850;color:#111827;margin-bottom:.45rem;}
 ul.compact {margin-top:.2rem;padding-left:1.1rem;}
+
+.subchange-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    overflow: hidden;
+    background: white;
+    margin-bottom: 1rem;
+}
+.subchange-table-header {
+    display: grid;
+    grid-template-columns: 70px minmax(360px, 2.2fr) 140px 170px 170px;
+    gap: 0;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px 14px 0 0;
+    font-weight: 850;
+    color: #111827;
+}
+.subchange-table-header div {
+    padding: .85rem .75rem;
+    border-right: 1px solid #e5e7eb;
+}
+.subchange-table-header div:last-child {
+    border-right: none;
+}
+.subchange-row {
+    display: grid;
+    grid-template-columns: 70px minmax(360px, 2.2fr) 140px 170px 170px;
+    gap: 0;
+    align-items: center;
+    border-left: 1px solid #e5e7eb;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    background: #ffffff;
+}
+.subchange-row:hover {
+    background: #f9fafb;
+}
+.subchange-row div {
+    padding: .75rem .75rem;
+    border-right: 1px solid #e5e7eb;
+    min-height: 44px;
+}
+.subchange-row div:last-child {
+    border-right: none;
+}
+.subchange-row-last {
+    border-radius: 0 0 14px 14px;
+}
+.col-help {
+    display:block;
+    color:#6b7280;
+    font-size:.78rem;
+    font-weight:500;
+    margin-top:.15rem;
+}
+.center-cell {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+
+.inline-note {
+    margin-top: .35rem;
+    padding: .45rem .65rem;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    color: #1d4ed8;
+    font-size: .86rem;
+    line-height: 1.55;
+}
+.inline-note-label {
+    display:inline-block;
+    font-weight:800;
+    margin-right:.35rem;
+    color:#1e40af;
+}
+.doc-row-note {
+    margin-top:.35rem;
+    padding:.35rem .55rem;
+    background:#f8fafc;
+    border:1px solid #dbeafe;
+    border-radius:8px;
+    color:#1d4ed8;
+    font-size:.84rem;
+}
+
+
+.footnote-box {margin:.75rem 0 1rem 0;padding:.75rem .9rem;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;color:#374151;font-size:.9rem;line-height:1.6;}
+.footnote-title {font-weight:850;color:#92400e;margin-bottom:.35rem;}
+.footnote-line {margin:.18rem 0;}
+
+.m3-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    overflow: hidden;
+    background: white;
+    margin: .75rem 0 1rem 0;
+    table-layout: fixed;
+}
+.m3-table th {
+    background: #f8fafc;
+    color: #111827;
+    font-weight: 850;
+    padding: .8rem .7rem;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+    vertical-align: middle;
+}
+.m3-table th:last-child {
+    border-right: none;
+}
+.m3-table td {
+    padding: .7rem .7rem;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+    text-align: center;
+}
+.m3-table td:last-child {
+    border-right: none;
+}
+.m3-table tr:last-child td {
+    border-bottom: none;
+}
+.m3-table .left {
+    text-align: left;
+}
+.m3-table .select-col { width: 70px; }
+.m3-table .subchange-col { width: 46%; }
+.m3-table .report-col { width: 130px; }
+.m3-table .condition-col { width: 160px; }
+.m3-table .document-col { width: 160px; }
+.th-help {
+    display: block;
+    margin-top: .18rem;
+    color: #6b7280;
+    font-weight: 500;
+    font-size: .78rem;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -46,6 +196,9 @@ def read_any(name):
     csv = DATA / f"{name}.csv"
     if csv.exists():
         return pd.read_csv(csv, dtype=str).fillna("")
+    root_csv = BASE / f"{name}.csv"
+    if root_csv.exists():
+        return pd.read_csv(root_csv, dtype=str).fillna("")
     for xlsx in DATA.glob("*.xlsx"):
         try:
             return pd.read_excel(xlsx, sheet_name=name, dtype=str).fillna("")
@@ -96,6 +249,13 @@ def badge(t):
     cls = {"AR":"badge-ar", "IR":"badge-ir", "Cmin":"badge-cmin", "Cmaj":"badge-cmaj"}.get(t, "badge-gray")
     return f"<span class='badge {cls}'>{t}</span>"
 
+def badge_with_marker(t, marker_html=""):
+    t = str(t).strip()
+    cls = {"AR":"badge-ar", "IR":"badge-ir", "Cmin":"badge-cmin", "Cmaj":"badge-cmaj"}.get(t, "badge-gray")
+    marker_text = re.sub(r"<[^>]+>", "", str(marker_html)).strip()
+    label = f"{t} {marker_text}".strip()
+    return f"<span class='badge {cls}'>{label}</span>"
+
 def reset_selected_keys(change_id=None):
     """
     체크박스/입력창 key에 사용되는 reset_version을 증가시켜
@@ -108,6 +268,237 @@ def colname(df, *names):
         if n in df.columns:
             return n
     return None
+
+def split_note_ids(cell):
+    ids = []
+    for nid in re.split(r"[,;/\s]+", str(cell)):
+        nid = nid.strip()
+        if nid and nid not in ids:
+            ids.append(nid)
+    return ids
+
+def get_note_text(notes_df, note_id):
+    if notes_df is None or notes_df.empty or not str(note_id).strip():
+        return ""
+    if "note_id" not in notes_df.columns:
+        return ""
+    m = notes_df[notes_df["note_id"].astype(str) == str(note_id)]
+    if m.empty:
+        return ""
+    row = m.iloc[0]
+    for c in ["note_text", "note", "description", "설명", "주석"]:
+        if c in m.columns and str(row.get(c, "")).strip():
+            return str(row.get(c, "")).strip()
+    return ""
+
+
+
+def get_note_marker(notes_df, note_id):
+    if notes_df is None or notes_df.empty or not str(note_id).strip():
+        return ""
+    if "note_id" not in notes_df.columns:
+        return ""
+    m = notes_df[notes_df["note_id"].astype(str) == str(note_id)]
+    if m.empty:
+        return ""
+    if "note_marker" in m.columns and str(m.iloc[0].get("note_marker", "")).strip():
+        return str(m.iloc[0].get("note_marker", "")).strip()
+    txt = get_note_text(notes_df, note_id)
+    m2 = re.match(r"^((?:주\s*)?\d+\))", str(txt).strip())
+    return m2.group(1) if m2 else ""
+
+
+def format_note_marker_text(notes_df, note_ids, scope):
+    scoped = filter_note_ids_by_scope(notes_df, note_ids, scope)
+    markers = []
+    for nid in scoped:
+        mk = get_note_marker(notes_df, nid)
+        if mk and mk not in markers:
+            markers.append(mk)
+    return " ".join(markers)
+
+def format_note_markers(notes_df, note_ids, scope):
+    scoped = filter_note_ids_by_scope(notes_df, note_ids, scope)
+    markers = []
+    for nid in scoped:
+        mk = get_note_marker(notes_df, nid)
+        if mk and mk not in markers:
+            markers.append(mk)
+    return "".join([f"<sup style='font-size:.72rem;margin-left:.15rem;color:#92400e;'>{m}</sup>" for m in markers])
+
+def get_note_scope(notes_df, note_id):
+    if notes_df is None or notes_df.empty or not str(note_id).strip():
+        return ""
+    if "note_id" not in notes_df.columns or "note_scope" not in notes_df.columns:
+        return ""
+    m = notes_df[notes_df["note_id"].astype(str) == str(note_id)]
+    if m.empty:
+        return ""
+    return str(m.iloc[0].get("note_scope", "")).strip().lower()
+
+def filter_note_ids_by_scope(notes_df, note_ids, scope):
+    result = []
+    for nid in note_ids:
+        ns = get_note_scope(notes_df, nid)
+        # scope가 비어 있으면 호출 위치의 성격을 따름. scope가 있으면 정확히 일치할 때만 표시.
+        if (not ns or ns == scope) and nid not in result:
+            result.append(nid)
+    return result
+
+def collect_note_texts(notes_df, note_ids):
+    out = []
+    for nid in note_ids:
+        txt = get_note_text(notes_df, nid)
+        if txt and txt not in out:
+            out.append(txt)
+    return out
+
+def format_footnotes(note_texts):
+    clean = []
+    for t in note_texts:
+        t = str(t).strip()
+        if t and t not in clean:
+            clean.append(t)
+    if not clean:
+        return ""
+    lines = []
+    for i, txt in enumerate(clean, 1):
+        line = txt if re.match(r"^(주\s*)?\d+\)", txt) else f"{i}) {txt}"
+        lines.append(f"<div class='footnote-line'>{line}</div>")
+    return "<div class='footnote-box'><div class='footnote-title'>※ 주)</div>" + "".join(lines) + "</div>"
+
+def render_footnotes(note_texts):
+    html = format_footnotes(note_texts)
+    if html:
+        st.markdown(html, unsafe_allow_html=True)
+
+def get_rule_note_ids_for_subchange(rules_df, subchange_text):
+    sub_col = colname(rules_df, "subchange_text", "subchange", "change_detail")
+    if rules_df is None or rules_df.empty or "note_id" not in rules_df.columns:
+        return []
+    rows = rules_df[rules_df[sub_col].astype(str) == str(subchange_text)] if sub_col else rules_df
+    out = []
+    for cell in rows["note_id"].astype(str).tolist():
+        for nid in split_note_ids(cell):
+            if nid not in out:
+                out.append(nid)
+    return out
+
+def get_condition_note_ids(cond_row):
+    out = []
+    for c in ["note_id", "notes", "주석ID"]:
+        if c in cond_row.index:
+            out += split_note_ids(cond_row.get(c, ""))
+    return out
+
+def get_doc_note_ids(doc_row):
+    out = []
+    for c in ["note_id", "notes", "주석ID"]:
+        if c in doc_row.index:
+            out += split_note_ids(doc_row.get(c, ""))
+    return out
+
+def rename_rule_columns_for_display(df):
+    rename_map = {
+        "subchange_text": "세부변경항목 이름",
+        "subchange": "세부변경항목 이름",
+        "change_detail": "세부변경항목 이름",
+        "report_type": "보고유형",
+        "required_all": "충족조건 번호 조합",
+        "required_any": "선택조건 번호",
+        "required_conditions": "충족조건 번호 조합",
+        "condition_refs": "충족조건 번호 조합",
+        "required_documents": "필요서류 번호",
+        "document_refs": "필요서류 번호",
+        "note_id": "주석 ID",
+        "rule_id": "판정규칙 ID",
+    }
+    return df.rename(columns={k:v for k,v in rename_map.items() if k in df.columns})
+
+def get_note_text(notes_df, note_id):
+    if notes_df is None or notes_df.empty or not str(note_id).strip():
+        return ""
+    if "note_id" not in notes_df.columns:
+        return ""
+    note_match = notes_df[notes_df["note_id"].astype(str) == str(note_id)]
+    if note_match.empty:
+        return ""
+    row = note_match.iloc[0]
+    for c in ["note_text", "note", "description", "설명", "주석"]:
+        if c in note_match.columns and str(row.get(c, "")).strip():
+            return str(row.get(c, "")).strip()
+    return " / ".join([str(v) for v in row.tolist() if str(v).strip()])
+
+
+def note_html(note_text, label="주석"):
+    if not str(note_text).strip():
+        return ""
+    return f"<div class='inline-note'><span class='inline-note-label'>📌 {label}</span>{note_text}</div>"
+
+def split_note_ids(cell):
+    ids = []
+    for nid in re.split(r"[,;/\s]+", str(cell)):
+        nid = nid.strip()
+        if nid and nid not in ids:
+            ids.append(nid)
+    return ids
+
+def collect_note_texts(notes_df, note_ids):
+    texts = []
+    for nid in note_ids:
+        txt = get_note_text(notes_df, nid)
+        if txt and txt not in texts:
+            texts.append(txt)
+    return texts
+
+def get_doc_note_ids(doc_row):
+    out = []
+    for c in ["note_id", "notes", "주석ID"]:
+        if c in doc_row.index:
+            out.extend(split_note_ids(doc_row.get(c, "")))
+    return out
+
+def get_condition_note_ids(cond_row):
+    out = []
+    for c in ["note_id", "notes", "주석ID"]:
+        if c in cond_row.index:
+            out.extend(split_note_ids(cond_row.get(c, "")))
+    return out
+
+def get_rule_note_ids_for_subchange(rules_df, subchange_text):
+    sub_col = colname(rules_df, "subchange_text", "subchange", "change_detail")
+    if rules_df is None or rules_df.empty or "note_id" not in rules_df.columns:
+        return []
+    rows = rules_df[rules_df[sub_col].astype(str) == str(subchange_text)] if sub_col else rules_df
+    out = []
+    for cell in rows["note_id"].astype(str).tolist():
+        for nid in split_note_ids(cell):
+            if nid not in out:
+                out.append(nid)
+    return out
+
+def render_note_box(note_text, title="주석/설명"):
+    if str(note_text).strip():
+        st.markdown(
+            f"""
+            <div class='card card-blue'>
+              <div class='result-title'>📝 {title}</div>
+              <div style='white-space:pre-wrap; line-height:1.65;'>{note_text}</div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+def get_related_note_ids(rules_df):
+    if rules_df is None or rules_df.empty or "note_id" not in rules_df.columns:
+        return []
+    ids = []
+    for cell in rules_df["note_id"].astype(str).tolist():
+        for nid in re.split(r"[,;/\s]+", cell):
+            nid = nid.strip()
+            if nid and nid not in ids:
+                ids.append(nid)
+    return ids
 
 def score_item(query, row):
     q = norm(query)
@@ -161,7 +552,7 @@ def match_rule_for_subchange(rules_df, selected_subchange, selected_conditions):
 items, conditions, rules, docs, notes = load_data()
 
 st.markdown("""
-<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.1rem;">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.7rem;">
   <div>
     <div class='main-title'>💊 Module 3 Change Checker</div>
     <div class='sub-title'>CMC Post-Approval Change Assessment System</div>
@@ -234,8 +625,9 @@ if rules_for_change.empty:
     st.stop()
 
 # 3. Subchange table (NO STOP here)
-st.markdown("<div class='step'><span class='step-num'>3</span>세부변경항목 표</div>", unsafe_allow_html=True)
-st.caption("세부변경항목은 표에서 확인할 수 있습니다. 먼저 체크하지 않아도 아래 충족조건은 항상 표시됩니다.")
+st.markdown("<div class='step'><span class='step-num'>3</span>세부변경항목 선택 표</div>", unsafe_allow_html=True)
+st.caption("아래 표는 선택한 변경항목에 포함되는 세부변경항목 목록입니다. 각 행의 조건조합은 해당 세부변경항목이 어떤 충족조건 조합일 때 어떤 보고유형이 되는지를 의미합니다.")
+st.caption("해당 변경항목에서 나올 수 있는 세부변경항목을 선택하세요.")
 
 sub_col = colname(rules_for_change, "subchange_text", "subchange", "change_detail")
 if sub_col is None:
@@ -258,25 +650,96 @@ for sub, g in rules_for_change.groupby(sub_col, sort=False):
     })
 sub_df = pd.DataFrame(sub_rows)
 
+
+# 세부변경항목 표: 명확한 컬럼명 포함
 selected_subchanges = []
+
+# 정렬이 깨지지 않도록 헤더와 행을 같은 HTML table 구조로 표시합니다.
+st.markdown("""
+<table class="m3-table">
+  <colgroup>
+    <col class="select-col">
+    <col class="subchange-col">
+    <col class="report-col">
+    <col class="condition-col">
+    <col class="document-col">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>선택<span class="th-help">1개 선택</span></th>
+      <th>세부변경항목 이름<span class="th-help">실제 변경 내용</span></th>
+      <th>보고유형<span class="th-help">가능 유형</span></th>
+      <th>충족조건 번호<span class="th-help">필요 조건 조합</span></th>
+      <th>필요서류 번호<span class="th-help">요구 자료</span></th>
+    </tr>
+  </thead>
+</table>
+""", unsafe_allow_html=True)
+
 for i, row in sub_df.iterrows():
-    cols = st.columns([0.45, 2.4, 1.0, 1.2, 1.2])
+    cols = st.columns([0.55, 4.6, 1.3, 1.6, 1.6], gap="small")
     with cols[0]:
-        checked = st.checkbox("선택", key=f"sub_{RESET_VERSION}_{change_id}_{i}", label_visibility="collapsed")
+        checked = st.checkbox(
+            "선택",
+            key=f"sub_{RESET_VERSION}_{change_id}_{i}",
+            label_visibility="collapsed"
+        )
     with cols[1]:
-        st.write(row["subchange_text"])
+        st.markdown(f"<div style='padding:.42rem 0;text-align:left;'>{row['subchange_text']}</div>", unsafe_allow_html=True)
     with cols[2]:
-        st.markdown(" ".join([badge(x.strip()) for x in row["report_types"].split(",") if x.strip()]), unsafe_allow_html=True)
+        st.markdown(
+            "<div style='padding:.32rem 0;text-align:center;'>" +
+            " ".join([
+                badge_with_marker(
+                    x.strip(),
+                    format_note_marker_text(
+                        notes,
+                        get_rule_note_ids_for_subchange(rules_for_change, row["subchange_text"]),
+                        "report_type"
+                    )
+                )
+                for x in row["report_types"].split(",") if x.strip()
+            ]) +
+            "</div>",
+            unsafe_allow_html=True
+        )
     with cols[3]:
-        st.write(row["condition_sets"])
+        st.markdown(f"<div style='padding:.42rem 0;text-align:center;'>{row['condition_sets']}</div>", unsafe_allow_html=True)
     with cols[4]:
-        st.write(row["document_sets"])
+        st.markdown(f"<div style='padding:.42rem 0;text-align:center;'>{row['document_sets']}</div>", unsafe_allow_html=True)
+
+    st.markdown("<div style='height:1px;background:#e5e7eb;margin:.1rem 0 .2rem 0;'></div>", unsafe_allow_html=True)
+
     if checked:
         selected_subchanges.append(row["subchange_text"])
 
+# 세부변경항목 관련 주석은 세부변경항목 표 아래에 한 번만 표시
+_sub_note_ids_all = []
+_for_subs = selected_subchanges if selected_subchanges else sub_df["subchange_text"].tolist()
+for _sub in _for_subs:
+    for _nid in get_rule_note_ids_for_subchange(rules_for_change, _sub):
+        if _nid not in _sub_note_ids_all:
+            _sub_note_ids_all.append(_nid)
+_sub_note_ids_all = filter_note_ids_by_scope(notes, _sub_note_ids_all, "subchange")
+_sub_note_texts_all = collect_note_texts(notes, _sub_note_ids_all)
+render_footnotes(_sub_note_texts_all)
+
+# 보고유형에 붙은 주석은 세부변경항목 표 아래에 한 번만 표시
+_report_note_ids_all = []
+_for_report_subs = selected_subchanges if selected_subchanges else sub_df["subchange_text"].tolist()
+for _sub in _for_report_subs:
+    for _nid in get_rule_note_ids_for_subchange(rules_for_change, _sub):
+        if _nid not in _report_note_ids_all:
+            _report_note_ids_all.append(_nid)
+_report_note_ids_all = filter_note_ids_by_scope(notes, _report_note_ids_all, "report_type")
+_report_note_texts_all = collect_note_texts(notes, _report_note_ids_all)
+# subchange 주석과 동일한 내용은 보고유형 주석에서 중복 제거
+_report_note_texts_all = [t for t in _report_note_texts_all if t not in globals().get("_sub_note_texts_all", [])]
+render_footnotes(_report_note_texts_all)
+
 # 4. Conditions ALWAYS visible
 st.markdown("<div class='step'><span class='step-num'>4</span>충족조건 체크리스트</div>", unsafe_allow_html=True)
-st.caption("세부변경항목 선택 여부와 관계없이 충족조건을 먼저 확인하고 체크할 수 있습니다.")
+st.caption("아래 조건은 선택한 변경항목에 적용되는 충족조건입니다. 실제 변경사항에 해당하고 만족하는 조건을 체크하세요.")
 
 change_col = colname(conditions, "change_id", "group_id")
 cond_no_col = colname(conditions, "condition_no")
@@ -307,9 +770,19 @@ for n in expand_refs(manual):
         selected_conditions.append(n)
 
 selected_conditions = sorted(set(selected_conditions), key=lambda x: int(x) if str(x).isdigit() else 999)
-st.markdown(f"<div class='card card-yellow'><b>선택한 조건번호</b><br><span style='font-size:1.2rem;font-weight:800;'>{', '.join(selected_conditions) if selected_conditions else '없음'}</span></div>", unsafe_allow_html=True)
+st.markdown(f"<div class='card card-yellow'><b>선택한 충족조건 번호</b><br><span style='font-size:1.2rem;font-weight:800;'>{', '.join(selected_conditions) if selected_conditions else '없음'}</span></div>", unsafe_allow_html=True)
 
-# Do not judge until both selected
+# 충족조건 관련 주석은 충족조건 체크리스트 아래에 한 번만 표시
+_condition_note_ids_all = []
+for _, _cr in conds.iterrows():
+    for _nid in get_condition_note_ids(_cr):
+        if _nid not in _condition_note_ids_all:
+            _condition_note_ids_all.append(_nid)
+if str(change_id).upper() == "P011" and "P011_NOTE_1" not in _condition_note_ids_all:
+    _condition_note_ids_all.append("P011_NOTE_1")
+_condition_note_ids_all = filter_note_ids_by_scope(notes, _condition_note_ids_all, "condition")
+render_footnotes(collect_note_texts(notes, _condition_note_ids_all))
+
 if len(selected_subchanges) == 0:
     st.info("충족조건은 먼저 확인/체크할 수 있습니다. 판정 결과를 보려면 위 표에서 세부변경항목을 하나 체크하세요.")
     st.stop()
@@ -333,6 +806,9 @@ if selected_rule is None:
     st.stop()
 
 report_type = selected_rule.get("report_type", "")
+report_type_marker_html = ""
+if "note_id" in selected_rule.index:
+    report_type_marker_html = format_note_markers(notes, split_note_ids(selected_rule.get("note_id", "")), "report_type")
 doc_col = colname(rules_for_change, "required_documents", "required_document_numbers", "document_refs")
 doc_refs_raw = selected_rule.get(doc_col, "") if doc_col else ""
 doc_refs = expand_refs(doc_refs_raw)
@@ -357,8 +833,8 @@ card_class = {"AR":"card-blue", "IR":"card-green", "Cmin":"card-yellow", "Cmaj":
 st.markdown(f"""
 <div class='card {card_class}'>
   <div class='result-title'>최종 보고유형</div>
-  {badge(report_type)}
-  <div class='small-muted' style='margin-top:.5rem;'>세부변경항목: {selected_subchange}<br>필요서류: {doc_refs_raw}</div>
+  {badge_with_marker(report_type, format_note_marker_text(notes, split_note_ids(selected_rule.get('note_id', '')), 'report_type'))}
+  <div class='small-muted' style='margin-top:.5rem;'>세부변경항목: {selected_subchange}<br>필요서류 번호: {doc_refs_raw}</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -371,11 +847,17 @@ with colB:
     st.markdown("<div class='card'><div class='result-title'>📄 필요서류</div>", unsafe_allow_html=True)
     if not needed_docs.empty and doc_no_col and doc_text_col:
         st.markdown("<ul class='compact'>" + "".join([f"<li><b>{r[doc_no_col]}</b>. {r[doc_text_col]}</li>" for _, r in needed_docs.iterrows()]) + "</ul>", unsafe_allow_html=True)
+        _doc_note_ids_all = []
+        for _, _dr in needed_docs.iterrows():
+            for _nid in get_doc_note_ids(_dr):
+                if _nid not in _doc_note_ids_all:
+                    _doc_note_ids_all.append(_nid)
+        render_footnotes(collect_note_texts(notes, _doc_note_ids_all))
     else:
         st.write("연결된 필요서류가 없습니다.")
     st.markdown("</div>", unsafe_allow_html=True)
 
-conclusion = f"선택한 세부변경항목은 '{selected_subchange}'입니다. 선택한 충족조건 번호는 {', '.join(selected_conditions)}이며, 해당 조합은 보고유형 {report_type}에 해당합니다. 필요서류는 {doc_refs_raw}번입니다. {note_text}"
+conclusion = f"선택한 세부변경항목은 '{selected_subchange}'입니다. 선택한 충족조건 번호는 {', '.join(selected_conditions)}이며, 해당 조합은 보고유형 {report_type}에 해당합니다. 필요서류 번호는 {doc_refs_raw}번입니다. {note_text}"
 
 st.markdown("<div class='step'><span class='step-num'>6</span>결론</div>", unsafe_allow_html=True)
 st.markdown(f"<div class='card card-green'>{conclusion}</div>", unsafe_allow_html=True)
